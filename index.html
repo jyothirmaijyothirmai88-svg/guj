@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gujarat Directory - Explore Gujarat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0 1rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        nav ul li a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Page Content */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: #ff6b35;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #e55a2b;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #ff6b35;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        /* Form */
+        .form-group {
+            margin: 1rem 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('cities')">Cities</a></li>
+            <li><a href="#" onclick="showPage('tourism')">Tourism</a></li>
+            <li><a href="#" onclick="showPage('culture')">Culture</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <header>
+            <h1>Welcome to Gujarat Directory</h1>
+            <p>Discover the vibrant culture, heritage, and beauty of Gujarat</p>
+        </header>
+        <div class="container">
+            <h2>About Gujarat</h2>
+            <p>Gujarat is a state on the western coast of India with a coastline of 1,600 km. It is known for its rich culture, heritage, festivals, and entrepreneurial spirit. Gujarat is the birthplace of Mahatma Gandhi and home to the Asiatic lions in Gir Forest.</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🏛 Rich Heritage</h3>
+                    <p>Ancient temples, stepwells, and architectural marvels that showcase centuries of history.</p>
+                </div>
+                <div class="card">
+                    <h3>🎭 Vibrant Culture</h3>
+                    <p>Famous for Navratri, Garba, traditional textiles, and handicrafts.</p>
+                </div>
+                <div class="card">
+                    <h3>🏭 Industrial Hub</h3>
+                    <p>Leading state in business and industry with world-class infrastructure.</p>
+                </div>
+                <div class="card">
+                    <h3>🦁 Wildlife</h3>
+                    <p>Home to the last remaining Asiatic lions and diverse ecosystems.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cities Page -->
+    <div id="cities" class="page">
+        <header>
+            <h1>Major Cities of Gujarat</h1>
+            <p>Explore the diverse cities across the state</p>
+        </header>
+        <div class="container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>City</th>
+                        <th>District</th>
+                        <th>Population</th>
+                        <th>Famous For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ahmedabad</td>
+                        <td>Ahmedabad</td>
+                        <td>~8 Million</td>
+                        <td>First World Heritage City, Sabarmati Ashram</td>
+                    </tr>
+                    <tr>
+                        <td>Surat</td>
+                        <td>Surat</td>
+                        <td>~6 Million</td>
+                        <td>Diamond & Textile Hub</td>
+                    </tr>
+                    <tr>
+                        <td>Vadodara</td>
+                        <td>Vadodara</td>
+                        <td>~2 Million</td>
+                        <td>Laxmi Vilas Palace, Cultural Capital</td>
+                    </tr>
+                    <tr>
+                        <td>Rajkot</td>
+                        <td>Rajkot</td>
+                        <td>~1.8 Million</td>
+                        <td>Industrial City, Gandhi's Childhood Home</td>
+                    </tr>
+                    <tr>
+                        <td>Gandhinagar</td>
+                        <td>Gandhinagar</td>
+                        <td>~300,000</td>
+                        <td>State Capital, Akshardham Temple</td>
+                    </tr>
+                    <tr>
+                        <td>Bhavnagar</td>
+                        <td>Bhavnagar</td>
+                        <td>~600,000</td>
+                        <td>Diamond Cutting, Shipbreaking</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tourism Page -->
+    <div id="tourism" class="page">
+        <header>
+            <h1>Tourist Destinations</h1>
+            <p>Must-visit places in Gujarat</p>
+        </header>
+        <div class="container">
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Statue of Unity</h3>
+                    <p><strong>Location:</strong> Kevadia</p>
+                    <p>World's tallest statue dedicated to Sardar Vallabhbhai Patel at 182 meters.</p>
+                    <button class="btn" onclick="alert('Plan your visit to Statue of Unity!')">Learn More</button>
+                </div>
+                <div class="card">
+                    <h3>Gir National Park</h3>
+                    <p><strong>Location:</strong> Junagadh</p>
+                    <p>The only natural habitat of Asiatic lions in the world.</p>
+                    <button class="btn" onclick="alert('Explore Gir Wildlife Sanctuary!')">Learn More</button>
+                </div>
+                <div class="card">
+                    <h3>Rann of Kutch</h3>
+                    <p><strong>Location:</strong> Kutch</p>
+                    <p>White salt desert famous for the Rann Utsav festival.</p>
+                    <button class="btn" onclick="alert('Experience the White Desert!')">Learn More</button>
+                </div>
+                <div class="card">
+                    <h3>Somnath Temple</h3>
+                    <p><strong>Location:</strong> Veraval</p>
+                    <p>One of the 12 Jyotirlinga shrines, located on the shores of Arabian Sea.</p>
+                    <button class="btn" onclick="alert('Visit the Sacred Temple!')">Learn More</button>
+                </div>
+                <div class="card">
+                    <h3>Dwarka</h3>
+                    <p><strong>Location:</strong> Devbhoomi Dwarka</p>
+                    <p>Ancient city and one of the Char Dham pilgrimage sites.</p>
+                    <button class="btn" onclick="alert('Discover Divine Dwarka!')">Learn More</button>
+                </div>
+                <div class="card">
+                    <h3>Rani ki Vav</h3>
+                    <p><strong>Location:</strong> Patan</p>
+                    <p>UNESCO World Heritage stepwell with intricate carvings.</p>
+                    <button class="btn" onclick="alert('Marvel at Ancient Architecture!')">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Culture Page -->
+    <div id="culture" class="page">
+        <header>
+            <h1>Culture & Festivals</h1>
+            <p>Experience the vibrant traditions of Gujarat</p>
+        </header>
+        <div class="container">
+            <h2>Traditional Festivals</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🎊 Navratri</h3>
+                    <p>Nine nights of devotion and dance celebrating Goddess Durga. Famous for energetic Garba and Dandiya Raas.</p>
+                </div>
+                <div class="card">
+                    <h3>🪁 Uttarayan</h3>
+                    <p>International Kite Festival celebrated on Makar Sankranti. The sky fills with colorful kites.</p>
+                </div>
+                <div class="card">
+                    <h3>🎭 Rann Utsav</h3>
+                    <p>Celebration of culture in the white desert with folk dances, music, and local crafts.</p>
+                </div>
+            </div>
+
+            <h2>Traditional Cuisine</h2>
+            <p><strong>Famous Dishes:</strong></p>
+            <ul style="margin: 1rem 0; padding-left: 2rem;">
+                <li>Dhokla - Steamed savory cake</li>
+                <li>Thepla - Spiced flatbread</li>
+                <li>Undhiyu - Mixed vegetable curry</li>
+                <li>Fafda-Jalebi - Popular breakfast combination</li>
+                <li>Gujarati Thali - Complete traditional meal</li>
+                <li>Handvo - Savory lentil cake</li>
+            </ul>
+
+            <h2>Handicrafts & Textiles</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Bandhani</h3>
+                    <p>Traditional tie-dye textile art with vibrant patterns.</p>
+                </div>
+                <div class="card">
+                    <h3>Patola Silk</h3>
+                    <p>Double ikat woven silk sarees from Patan.</p>
+                </div>
+                <div class="card">
+                    <h3>Kutchi Embroidery</h3>
+                    <p>Colorful mirror work and intricate stitching.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <header>
+            <h1>Contact Us</h1>
+            <p>Get in touch with Gujarat Directory</p>
+        </header>
+        <div class="container">
+            <div style="max-width: 600px; margin: 0 auto;">
+                <form id="contactForm" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city">City:</label>
+                        <select id="city" required>
+                            <option value="">Select a city</option>
+                            <option value="ahmedabad">Ahmedabad</option>
+                            <option value="surat">Surat</option>
+                            <option value="vadodara">Vadodara</option>
+                            <option value="rajkot">Rajkot</option>
+                            <option value="gandhinagar">Gandhinagar</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+                
+                <div id="successMessage" style="display: none; margin-top: 2rem; padding: 1rem; background: #d4edda; color: #155724; border-radius: 5px; text-align: center;">
+                    Thank you! Your message has been received.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Gujarat Directory. Celebrating the spirit of Gujarat.</p>
+        <p>Made with ❤ for Gujarat</p>
+    </footer>
+
+    <script>
+        // Function to show different pages
+        function showPage(pageName) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const selectedPage = document.getElementById(pageName);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Function to handle form submission
+        function submitForm(event) {
+            event.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const city = document.getElementById('city').value;
+            const message = document.getElementById('message').value;
+            
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        }
+
+        // Show home page on load
+        window.onload = function() {
+            showPage('home');
+        };
+    </script>
+</body>
+</html>
